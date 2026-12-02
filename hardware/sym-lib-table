@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "esp32_min")(type "KiCad")(uri "${KIPRJMOD}/esp32_min.kicad_sym")(options "")(descr "Project symbols"))
+)

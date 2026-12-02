@@ -1,0 +1,353 @@
+{
+ "root": "d44c760c-1801-58a8-b45c-35229399b416",
+ "parts": {
+  "J1": {
+   "fp": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+   "value": "USB-C",
+   "mpn": "GCT USB4105-GF-A",
+   "desc": "USB 2.0 Type-C receptacle, 16P",
+   "uuid": "d36a8644-4c6d-5b74-9fb9-06f9bd4b1781",
+   "nets": {
+    "A4": "VBUS",
+    "A1": "GND",
+    "S1": "GND",
+    "A5": "CC1",
+    "B5": "CC2",
+    "A7": "USB_DN",
+    "B7": "USB_DN",
+    "A6": "USB_DP",
+    "B6": "USB_DP",
+    "A8": null,
+    "B8": null,
+    "A12": "GND",
+    "B1": "GND",
+    "B12": "GND",
+    "A9": "VBUS",
+    "B4": "VBUS",
+    "B9": "VBUS"
+   }
+  },
+  "R1": {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "5.1k",
+   "mpn": "0603 1% 5.1k",
+   "desc": "CC1 pull-down (UFP)",
+   "uuid": "16cc4524-cc87-5a0e-b8c5-1939e9581865",
+   "nets": {
+    "1": "CC1",
+    "2": "GND"
+   }
+  },
+  "R2": {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "5.1k",
+   "mpn": "0603 1% 5.1k",
+   "desc": "CC2 pull-down (UFP)",
+   "uuid": "1acbed0d-1d7e-5564-95a2-7a79d8c94a52",
+   "nets": {
+    "1": "CC2",
+    "2": "GND"
+   }
+  },
+  "U2": {
+   "fp": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+   "value": "AMS1117-3.3",
+   "mpn": "AMS1117-3.3",
+   "desc": "1 A LDO, 5 V to 3.3 V",
+   "uuid": "e86e31af-429f-580d-a8c6-3f148586efd7",
+   "nets": {
+    "3": "VBUS",
+    "1": "GND",
+    "2": "+3V3"
+   }
+  },
+  "C1": {
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "value": "10uF",
+   "mpn": "0805 X5R 16V 10uF",
+   "desc": "LDO input",
+   "uuid": "f35dc4a1-7d73-5f9b-bdb0-be33f9d31cd3",
+   "nets": {
+    "1": "VBUS",
+    "2": "GND"
+   }
+  },
+  "C2": {
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "value": "22uF",
+   "mpn": "0805 X5R 10V 22uF",
+   "desc": "LDO output",
+   "uuid": "7dc9db81-101f-5a71-9881-69bda03822b4",
+   "nets": {
+    "1": "+3V3",
+    "2": "GND"
+   }
+  },
+  "R7": {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "1k",
+   "mpn": "0603 1% 1k",
+   "desc": "Power LED resistor",
+   "uuid": "d4d4f024-4bca-5878-bc15-81c605fa92a2",
+   "nets": {
+    "1": "+3V3",
+    "2": "LED_A"
+   }
+  },
+  "D1": {
+   "fp": "LED_SMD:LED_0603_1608Metric",
+   "value": "GREEN",
+   "mpn": "0603 green LED",
+   "desc": "Power indicator",
+   "uuid": "5b515452-668d-5438-a81f-8376f49f8e58",
+   "nets": {
+    "2": "LED_A",
+    "1": "GND"
+   }
+  },
+  "U1": {
+   "fp": "RF_Module:ESP32-WROOM-32E",
+   "value": "ESP32-WROOM-32E",
+   "mpn": "ESP32-WROOM-32E-N4",
+   "desc": "Wi-Fi/BT module, 4 MB flash",
+   "uuid": "71315788-98af-598f-a309-f741ec304a40",
+   "nets": {
+    "2": "+3V3",
+    "1": "GND",
+    "3": "EN",
+    "4": "IO36",
+    "5": "IO39",
+    "25": "IO0",
+    "35": "U0TXD",
+    "24": "IO2",
+    "34": "U0RXD",
+    "26": "IO4",
+    "29": "IO5",
+    "14": null,
+    "16": "IO13",
+    "13": "IO14",
+    "23": null,
+    "27": "IO16",
+    "28": "IO17",
+    "30": "IO18",
+    "31": "IO19",
+    "33": "IO21",
+    "36": "IO22",
+    "37": "IO23",
+    "10": "IO25",
+    "11": "IO26",
+    "12": "IO27",
+    "8": "IO32",
+    "9": "IO33",
+    "6": "IO34",
+    "7": "IO35",
+    "15": "GND",
+    "38": "GND",
+    "39": "GND"
+   }
+  },
+  "C3": {
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "value": "22uF",
+   "mpn": "0805 X5R 10V 22uF",
+   "desc": "Module bulk",
+   "uuid": "fcc1c8f3-3d8e-5069-8fd1-98fdb3626c13",
+   "nets": {
+    "1": "+3V3",
+    "2": "GND"
+   }
+  },
+  "C4": {
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "100nF",
+   "mpn": "0603 X7R 16V 100nF",
+   "desc": "Module decoupling",
+   "uuid": "09957595-826a-5a7e-8ec1-1e661d19eae5",
+   "nets": {
+    "1": "+3V3",
+    "2": "GND"
+   }
+  },
+  "R3": {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "10k",
+   "mpn": "0603 1% 10k",
+   "desc": "EN pull-up (RC delay)",
+   "uuid": "8e63d1e7-cbed-5b32-acc8-402f93c047f0",
+   "nets": {
+    "1": "+3V3",
+    "2": "EN"
+   }
+  },
+  "C5": {
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "1uF",
+   "mpn": "0603 X7R 16V 1uF",
+   "desc": "EN delay cap",
+   "uuid": "25fea188-54a9-5299-a8b1-c4045b190bfe",
+   "nets": {
+    "1": "EN",
+    "2": "GND"
+   }
+  },
+  "SW1": {
+   "fp": "Button_Switch_SMD:SW_SPST_TL3342",
+   "value": "EN",
+   "mpn": "E-Switch TL3342F160QG",
+   "desc": "Reset button",
+   "uuid": "8fbb4043-b856-52e1-90d8-19a8255448a9",
+   "nets": {
+    "1": "EN",
+    "2": "GND"
+   }
+  },
+  "R4": {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "10k",
+   "mpn": "0603 1% 10k",
+   "desc": "IO0 pull-up",
+   "uuid": "8a0e6124-d328-54a6-ab8d-c7c412fbe06f",
+   "nets": {
+    "1": "+3V3",
+    "2": "IO0"
+   }
+  },
+  "SW2": {
+   "fp": "Button_Switch_SMD:SW_SPST_TL3342",
+   "value": "BOOT",
+   "mpn": "E-Switch TL3342F160QG",
+   "desc": "Boot (download) button",
+   "uuid": "9b7bfe64-e42a-5c67-9ac2-41300b59fa98",
+   "nets": {
+    "1": "IO0",
+    "2": "GND"
+   }
+  },
+  "U3": {
+   "fp": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+   "value": "CH340C",
+   "mpn": "WCH CH340C",
+   "desc": "USB-UART bridge, internal oscillator",
+   "uuid": "cd2da116-53d2-5e90-a956-a73037c918cf",
+   "nets": {
+    "16": "+3V3",
+    "4": "+3V3",
+    "1": "GND",
+    "15": "GND",
+    "5": "USB_DP",
+    "6": "USB_DN",
+    "2": "U0RXD",
+    "3": "U0TXD",
+    "9": null,
+    "10": null,
+    "11": null,
+    "12": null,
+    "13": "DTR",
+    "14": "RTS"
+   }
+  },
+  "C6": {
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "100nF",
+   "mpn": "0603 X7R 16V 100nF",
+   "desc": "CH340C decoupling",
+   "uuid": "9d8e9d32-bfe4-548b-b562-218ae8fdf76c",
+   "nets": {
+    "1": "+3V3",
+    "2": "GND"
+   }
+  },
+  "Q1": {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "value": "MMBT3904",
+   "mpn": "MMBT3904",
+   "desc": "Auto-reset (EN)",
+   "uuid": "ffc12595-a769-5efb-87d6-368c6c519841",
+   "nets": {
+    "1": "Q1_B",
+    "2": "RTS",
+    "3": "EN"
+   }
+  },
+  "Q2": {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "value": "MMBT3904",
+   "mpn": "MMBT3904",
+   "desc": "Auto-boot (IO0)",
+   "uuid": "4186a77b-6cf2-5921-988e-b80fafb3dd88",
+   "nets": {
+    "1": "Q2_B",
+    "2": "DTR",
+    "3": "IO0"
+   }
+  },
+  "R5": {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "10k",
+   "mpn": "0603 1% 10k",
+   "desc": "Q1 base",
+   "uuid": "198b1f98-c3b9-5b2e-a54c-5bd9fae784cd",
+   "nets": {
+    "1": "DTR",
+    "2": "Q1_B"
+   }
+  },
+  "R6": {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "10k",
+   "mpn": "0603 1% 10k",
+   "desc": "Q2 base",
+   "uuid": "9216154c-12d3-5611-8d36-de896dcc60ba",
+   "nets": {
+    "1": "RTS",
+    "2": "Q2_B"
+   }
+  },
+  "J2": {
+   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x14_P2.54mm_Vertical",
+   "value": "GPIO_L",
+   "mpn": "1x14 2.54 mm header",
+   "desc": "Left GPIO header",
+   "uuid": "ec624028-6ff7-5cf2-a5b5-0ec66e15d05a",
+   "nets": {
+    "1": "VBUS",
+    "2": "GND",
+    "3": "+3V3",
+    "4": "EN",
+    "5": "IO36",
+    "6": "IO39",
+    "7": "IO34",
+    "8": "IO35",
+    "9": "IO32",
+    "10": "IO33",
+    "11": "IO25",
+    "12": "IO26",
+    "13": "IO27",
+    "14": "IO14"
+   }
+  },
+  "J3": {
+   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x14_P2.54mm_Vertical",
+   "value": "GPIO_R",
+   "mpn": "1x14 2.54 mm header",
+   "desc": "Right GPIO header",
+   "uuid": "bc31ca10-796e-5ebb-a02e-4ee736b49e5c",
+   "nets": {
+    "1": "GND",
+    "2": "IO23",
+    "3": "IO22",
+    "4": "U0TXD",
+    "5": "U0RXD",
+    "6": "IO21",
+    "7": "IO19",
+    "8": "IO18",
+    "9": "IO5",
+    "10": "IO17",
+    "11": "IO16",
+    "12": "IO4",
+    "13": "IO2",
+    "14": "IO13"
+   }
+  }
+ }
+}

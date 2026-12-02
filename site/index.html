@@ -1,0 +1,229 @@
+<title>ESP32 Minimal Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A two-layer ESP32-WROOM-32E board with only the support circuitry the datasheet asks for: USB-C power, a 3.3 V LDO, a CH340C USB-UART bridge with auto-program, reset and boot buttons, and two GPIO headers. KiCad 9 sources, renders and a full fab package.">
+<style>
+/* VOICE work: an open-hardware project page in the house style of the Slugbot perspective
+   IDEA a lab notebook page for a board: hero render, abstract, then everything a fab needs
+   PICTURE the 3/4 render of the board up top; a strip of the four 3D views
+   COLOUR warm off-white ground, slate ink, teal + gold accents (Slugbot palette); night variant
+   TYPE Iowan/Palatino serif body, system sans for UI
+   LAYOUT single 880px scroll column, cards in auto-fit grids, two-up figures that stack under 640px */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f7f4ee,#16181d);--card:light-dark(#fffdf9,#1e2128);--ink:light-dark(#2b2d35,#e9e6de);
+  --muted:light-dark(#6b6e78,#a3a6ae);--line:light-dark(#e4ded2,#30343c);
+  --teal:light-dark(#2f8f88,#5cc2ba);--teal-soft:light-dark(#e3f1ef,#1d3634);
+  --gold:light-dark(#c99a1e,#d9b04a);--gold-soft:light-dark(#f6edd2,#3a321c);--gold-ink:light-dark(#8a6a12,#e6c873);
+  --btn:light-dark(#2b2d35,#e9e6de);--btn-ink:light-dark(#fff,#16181d);--code:#25272e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;overflow-x:clip}
+.sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+main{max-width:880px;margin:0 auto;padding-block:56px 40px;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+header{text-align:center}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:.35em 0 .3em;font-weight:600}
+.tagline{color:var(--muted);font-size:clamp(16px,2.4vw,19px);margin:0 auto 1.4em;max-width:640px;font-style:italic}
+.authors{font-size:16px;line-height:1.9}
+.authors .ai{color:var(--muted);font-size:15px}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--btn);color:var(--btn-ink);text-decoration:none;font-size:15px;font-weight:500}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:hover{opacity:.88}
+figure{margin:36px 0}
+figure img{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
+figure img.dark{background:#001023}
+figcaption{color:var(--muted);font-size:14.5px;margin-top:10px;line-height:1.5}
+h2{font-size:26px;font-weight:600;margin:56px 0 14px;padding-top:6px}
+h2::before{content:"";display:block;width:36px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:14px}
+h3{font-size:18px;margin:28px 0 10px}
+p{margin:0 0 1em}
+.abstract{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;text-align:justify;hyphens:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-2px);border-color:var(--teal)}
+.card .go{margin-top:auto;padding-top:12px;font-size:14px;font-weight:600;color:var(--teal)}
+.card.featured{border:1.5px solid var(--teal);background:linear-gradient(180deg,var(--teal-soft),var(--card) 70%)}
+.card.featured .go{display:inline-block;align-self:flex-start;background:var(--teal);color:var(--btn-ink);border-radius:999px;padding:6px 14px;margin-top:14px}
+.badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold-ink);font-size:11px;letter-spacing:.06em;vertical-align:1px}
+.card .tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.card h3{margin:.3em 0 .35em;font-size:19px;font-weight:600}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.two figure{margin:0}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.files a{font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;text-decoration:none}
+.files a:hover{border-color:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2;white-space:nowrap}
+.stat span{color:var(--muted);font-size:13.5px}
+.note{background:var(--teal-soft);border-radius:14px;padding:18px 22px}
+pre{background:var(--code);color:#e9e6de;border-radius:12px;padding:18px 20px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0}
+.copy{float:right;font-size:13px;border:1px solid #4a4d57;background:transparent;color:#e9e6de;border-radius:6px;padding:3px 10px;cursor:pointer}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--gold-soft);padding:1px 5px;border-radius:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+ul{padding-left:1.2em} li{margin:.3em 0}
+footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;color:var(--muted);font-size:14px;text-align:center}
+footer a,main a:not(.btn):not(.card):not(.files a){color:var(--teal)}
+.views{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:12px}
+.views figure{flex:0 0 100%;margin:0;scroll-snap-align:center}
+.views img{aspect-ratio:4/3;object-fit:cover}
+.viewbar{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:14px;color:var(--muted)}
+.viewbar button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
+.viewbar .names{display:flex;gap:6px;flex-wrap:wrap}
+.viewbar .names button{width:auto;height:auto;border-radius:999px;font-size:13px;padding:4px 10px}
+.viewbar .names button[aria-current=true]{border-color:var(--teal);color:var(--teal)}
+@media (max-width:640px){.two{grid-template-columns:minmax(0,1fr)} main{padding-top:36px} .abstract{text-align:left;padding:18px}}
+@media (max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<main>
+<header>
+  <div class="kicker sans">Open hardware · December 2, 2026</div>
+  <h1>ESP32 Minimal: A Two-Layer Board That Does Only What the Datasheet Asks</h1>
+  <p class="tagline">An ESP32-WROOM-32E, the support parts Espressif says it needs, and nothing else. Plug in USB-C and flash it.</p>
+  <div class="authors sans">
+    <span class="nw">Von Simmons<sup>*</sup></span> &nbsp;·&nbsp;
+    <span class="nw">Claude Opus 5.5<sup>†</sup></span><br>
+    <span class="ai"><sup>*</sup>Independent researcher · Contact: <a href="https://github.com/CorelliaLab/esp32_test/issues">open an issue</a><br><sup>†</sup>Anthropic, AI collaborator (implementation: schematic, layout, routing, fab outputs, this page)</span>
+  </div>
+  <div class="buttons sans">
+    <a class="btn" href="#fab">Fab package (PDFs)</a>
+    <a class="btn alt" href="#board">Schematic &amp; layout</a>
+    <a class="btn alt" href="#views">3D views</a>
+    <a class="btn alt" href="https://github.com/CorelliaLab/esp32_test">KiCad files &amp; code</a>
+  </div>
+</header>
+
+<figure>
+  <img src="images/render-34.png" alt="3D render of the ESP32 minimal board seen from three quarters above">
+  <figcaption>The finished board, 35.6 × 48.3 mm, rendered by KiCad 9 from the layout. The module's antenna overhangs the top edge, as Espressif recommends, so no copper sits under it.</figcaption>
+</figure>
+
+<h2>Abstract</h2>
+<div class="abstract">
+Most ESP32 development boards are built around the same handful of parts, but the reasons for each part are scattered across a module datasheet, a hardware design guide and a reference schematic. We ask what the smallest honest board looks like if every part on it has to be traceable to one of those documents. The answer is an ESP32-WROOM-32E with a USB-C receptacle and two 5.1 kΩ CC pull-downs, an AMS1117-3.3 regulator with 10 µF in and 22 µF out, 22 µF + 100 nF at the module's supply pin, a 10 kΩ / 1 µF delay on EN, a pull-up and a button on IO0, a CH340C USB-UART bridge running at 3.3 V, and the two-transistor auto-program circuit that lets esptool reset the chip into its bootloader. The strapping pins that decide flash voltage and boot mode are left at their safe internal defaults and kept off the headers. The 2-layer layout passes ERC, DRC and schematic-parity checks in KiCad 9, and we release the KiCad sources, the scripts that generate them, 3D renders and a fab package of PDFs, gerbers, drill, BOM and placement files, so anyone can order it, check it or change it.
+</div>
+
+<h2 id="views">3D views</h2>
+<div class="views" id="views-strip">
+  <figure><img src="images/render-top.png" alt="Top view render"><figcaption>Top. Module, regulator (left), CH340C (centre), auto-program transistors (right), USB-C and the two buttons along the bottom.</figcaption></figure>
+  <figure><img src="images/render-side.png" alt="Side view render from slightly above"><figcaption>Side, slightly above. The 1×14 headers and the module's shield can.</figcaption></figure>
+  <figure><img src="images/render-front.png" alt="Front view render from slightly above"><figcaption>Front, slightly above. USB-C sits flush with the bottom edge between the EN and BOOT buttons.</figcaption></figure>
+  <figure><img src="images/render-34.png" alt="Three-quarter view render"><figcaption>Three-quarter view.</figcaption></figure>
+</div>
+<div class="viewbar sans"><button id="vprev" aria-label="Previous view">‹</button><div class="names" id="vnames"></div><button id="vnext" aria-label="Next view">›</button></div>
+
+<h2 id="fab">Fab outputs</h2>
+<p>Everything a board house and an assembler ask for, generated from the KiCad files by script. Start with the fabrication drawing.</p>
+<div class="grid sans">
+  <a class="card featured" href="fab/esp32_min-pcb-fabrication-drawing.pdf"><div class="tag">PCBF <span class="badge">Start here</span></div><h3>PCB fabrication drawing</h3><p>Outline and dimensions at 3:1, fab notes, hole chart, stackup summary, and the drill map.</p><span class="go">Open PDF →</span></a>
+  <a class="card" href="fab/esp32_min-pcb-assembly-drawing.pdf"><div class="tag">PCBA</div><h3>PCB assembly drawing</h3><p>Top-side placement with reference designators, assembly notes, and the BOM sheet.</p><span class="go">Open PDF →</span></a>
+  <a class="card" href="fab/esp32_min-stackup.pdf"><div class="tag">Stackup</div><h3>2 layers, 1.6 mm</h3><p>Layer-by-layer build: 1 oz copper on FR-4, LPI mask, silkscreen.</p><span class="go">Open PDF →</span></a>
+  <a class="card" href="fab/esp32_min-bom.pdf"><div class="tag">BOM</div><h3>Bill of materials</h3><p>Grouped by value and footprint, with part numbers.</p><span class="go">Open PDF →</span></a>
+  <a class="card" href="fab/esp32_min-gerber-summary.pdf"><div class="tag">Gerbers</div><h3>Gerber &amp; drill summary</h3><p>Every file in the zip, what layer it is, and a preview of each.</p><span class="go">Open PDF →</span></a>
+  <a class="card" href="fab/esp32_min-schematic.pdf"><div class="tag">Schematic</div><h3>Schematic (vector)</h3><p>The full A3 sheet, searchable.</p><span class="go">Open PDF →</span></a>
+</div>
+<div class="files sans">
+  <a href="https://github.com/CorelliaLab/esp32_test/raw/main/outputs/fab/esp32_min-gerbers.zip">Gerbers + drill (.zip)</a>
+  <a href="fab/esp32_min-bom.csv">BOM (.csv)</a>
+  <a href="fab/esp32_min-cpl-top.csv">Placement / CPL (.csv)</a>
+  <a href="https://github.com/CorelliaLab/esp32_test/raw/main/outputs/fab/esp32_min.ipc356">IPC-D-356 netlist</a>
+  <a href="https://github.com/CorelliaLab/esp32_test/raw/main/outputs/fab/esp32_min.step">3D model (.step)</a>
+  <a href="fab/drc-report.txt">DRC report</a>
+  <a href="fab/erc-report.txt">ERC report</a>
+</div>
+
+<h2 id="board">What's on the board</h2>
+<figure>
+  <img src="images/schematic.png" alt="Full schematic of the ESP32 minimal board">
+  <figcaption>The schematic, in four blocks: USB-C input and regulator, the module, the USB-UART bridge with auto-program, and reset, boot and the GPIO headers. <a href="fab/esp32_min-schematic.pdf">Vector PDF</a>.</figcaption>
+</figure>
+<div class="two">
+  <figure><img class="dark" src="images/layout.png" alt="PCB layout, both copper layers and silkscreen"><figcaption>Layout, both layers. Red is top copper, blue is bottom; both are ground pours stitched with vias.</figcaption></figure>
+  <figure><img class="dark" src="images/layout-top.png" alt="Top copper only"><figcaption>Top copper alone. Signals run on top where they can so the bottom stays a mostly unbroken ground plane.</figcaption></figure>
+</div>
+<div class="stats sans" id="stats"></div>
+<div class="scroll">
+<table class="sans">
+  <thead><tr><th>Block</th><th>What we did</th><th>Why (source)</th></tr></thead>
+  <tbody>
+    <tr><td>Power</td><td>USB-C sink with 5.1 kΩ on CC1 and CC2; AMS1117-3.3 LDO, 10 µF in, 22 µF out</td><td>USB Type-C spec for a 5 V sink; Espressif asks for a 3.3 V supply that can deliver at least 500 mA</td></tr>
+    <tr><td>Decoupling</td><td>22 µF + 100 nF right at module pin 2</td><td>ESP32 hardware design guidelines, power supply section</td></tr>
+    <tr><td>Reset</td><td>10 kΩ pull-up and 1 µF on EN, plus the EN button</td><td>RC delay so the chip starts only after 3V3 is stable (design guidelines, chip power-up timing)</td></tr>
+    <tr><td>Boot</td><td>10 kΩ pull-up and BOOT button on IO0</td><td>IO0 high boots from flash, low enters the serial bootloader (datasheet, strapping pins)</td></tr>
+    <tr><td>Strapping</td><td>IO12 floats, so its internal pull-down selects 3.3 V flash; IO2, IO5, IO15 left at defaults; IO12 and IO15 not brought out</td><td>Pulling IO12 high at boot sets 1.8 V flash and stops the module booting</td></tr>
+    <tr><td>Programming</td><td>CH340C at 3.3 V (VCC tied to V3), DTR/RTS into two MMBT3904s that drive EN and IO0</td><td>The auto-reset circuit esptool expects, as on Espressif's DevKitC</td></tr>
+    <tr><td>Antenna</td><td>Module placed on the top edge with the antenna overhanging; no copper under it</td><td>Module datasheet, PCB layout guidance for the on-board antenna</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Build one</h2>
+<p>All 24 parts are on the top side; the two headers are through-hole and optional. At small quantities the parts come to roughly $5 to $7 per board, most of it the ESP32 module (a rough estimate; check current distributor prices before ordering). Upload <code>esp32_min-gerbers.zip</code> to any 2-layer prototype service with the defaults in the fabrication drawing, and give an assembler the BOM and placement files. After assembly, plug in USB-C: the green LED should light and <code>esptool.py chip_id</code> should find the chip without touching the buttons.</p>
+
+<h2>Use it with your AI agent</h2>
+<div class="note">
+<p>The board is generated, not drawn by hand. <code>tools/design.py</code> holds every part, net and position; the scripts build the schematic, lay out and route the PCB, and export everything on this page. Change the design there and rebuild.</p>
+<pre class="sans" style="margin-top:10px"><code style="background:none;padding:0;color:inherit">git clone https://github.com/CorelliaLab/esp32_test
+cd esp32_test
+tools/build.sh        # schematic → ERC → placement → routing → pours → DRC
+tools/gen_outputs.sh  # images, renders, gerbers, fab PDFs
+# then tell your agent:
+"Read README.md and tools/design.py, then add a QWIIC connector on IO21/IO22."</code></pre>
+</div>
+
+<h2>References</h2>
+<p>These are the documents the design follows. <b>They are Espressif's and WCH's work, not this project's</b>; they are listed so every choice above can be checked against its source.</p>
+<div class="two sans">
+  <a class="card" href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/index.html"><div class="tag">Design guide</div><h3>ESP32 Hardware Design Guidelines</h3><p>Espressif. Power supply, reset timing, strapping pins, UART and antenna layout rules.</p><span class="go">Read →</span></a>
+  <a class="card" href="https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf"><div class="tag">Datasheet</div><h3>ESP32-WROOM-32E / 32UE</h3><p>Espressif. Pinout, strapping defaults, peripheral schematic and module footprint.</p><span class="go">Read →</span></a>
+</div>
+
+<h2>Related boards</h2>
+<p>Not a survey, just the boards worth reading next to this one: Espressif's own ESP32-DevKitC, which this follows closely and which shows the same auto-program circuit; the many NodeMCU-style ESP32 boards that use a CH340 for cost; and minimal "module plus regulator" breakouts that leave the USB-UART off entirely and program over a header. Each trades size, cost and convenience differently.</p>
+
+<h2>A note on how this was made</h2>
+<p>The person asked for a very simple ESP32 board, built from the public documentation, with the usual outputs. Claude Opus 5.5 (Anthropic) wrote the implementation: it read the module datasheet and design guide, chose the parts, generated the KiCad 9 schematic and PCB from a single Python description, wrote a small two-layer grid router when the off-the-shelf autorouter stalled on the tight GPIO fan-out, and produced the renders, fab drawings and this page. The human author set the scope and the deliverables and makes the calls on what ships. This board has not been fabricated yet; treat it as a checked starting point, not a proven product.</p>
+
+<h2>Citation</h2>
+<pre><button class="copy sans" onclick="try{navigator.clipboard.writeText(document.getElementById('bib').innerText);this.textContent='Copied'}catch(e){}">Copy</button><code id="bib" style="background:none;padding:0;color:inherit">@misc{esp32min2026,
+  title  = {ESP32 Minimal: A Two-Layer Board That Does Only What the Datasheet Asks},
+  author = {Simmons, Von and {Claude Opus 5.5}},
+  year   = {2026},
+  month  = dec,
+  note   = {Open hardware},
+  url    = {https://github.com/CorelliaLab/esp32_test}
+}</code></pre>
+
+<footer class="sans">
+  KiCad sources and scripts under MIT; drawings, renders and this page under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. ESP32 and ESP32-WROOM-32E are Espressif products; 3D part models from the KiCad library (CC BY-SA 4.0 with exception).<br>
+  Page style follows the <a href="https://corellialab.github.io/slugbot/">Slugbot</a> project page.
+</footer>
+</main>
+<script>
+{
+  const STATS = [['35.6 × 48.3 mm','board, 2 layers, 1.6 mm'],['24 parts','17 BOM lines, all SMD on top except headers'],['115 vias','incl. ground stitching'],['0 / 0','ERC / DRC violations (KiCad 9)'],['0','schematic-parity issues']];
+  const el = document.getElementById('stats');
+  el.innerHTML = STATS.map(s => '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>').join('');
+  const strip = document.getElementById('views-strip');
+  const names = ['Top', 'Side', 'Front', '3/4'];
+  const nav = document.getElementById('vnames');
+  nav.innerHTML = names.map((n, i) => '<button data-i="' + i + '">' + n + '</button>').join('');
+  const items = strip.children;
+  const cur = () => Math.round(strip.scrollLeft / (strip.clientWidth + 12));
+  const go = i => { i = Math.max(0, Math.min(items.length - 1, i)); strip.scrollTo({left: i * (strip.clientWidth + 12)}); };
+  const mark = () => { const c = cur(); [...nav.children].forEach((b, i) => b.setAttribute('aria-current', i === c)); };
+  nav.addEventListener('click', e => { if (e.target.dataset.i) go(+e.target.dataset.i); });
+  document.getElementById('vprev').onclick = () => go(cur() - 1);
+  document.getElementById('vnext').onclick = () => go(cur() + 1);
+  strip.addEventListener('scroll', mark, {passive: true});
+  document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur() - 1); if (e.key === 'ArrowRight') go(cur() + 1); });
+  mark();
+}
+</script>

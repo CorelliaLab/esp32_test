@@ -1,0 +1,14 @@
+__pycache__/
+outputs/.tmp/
+hardware/*.dsn
+hardware/*.ses
+hardware/*.log
+hardware/fr*.log
+hardware/drc0.rpt
+hardware/place.pdf
+hardware/sch.pdf
+hardware/n.net
+hardware/*-backups/
+hardware/fp-info-cache
+hardware/*.lck
+hardware/*.kicad_prl

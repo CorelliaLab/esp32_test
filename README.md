@@ -9,7 +9,7 @@ A two-layer, 35.6 × 48.3 mm ESP32-WROOM-32E board with only the support circuit
 - **Strapping:** IO12 left floating (internal pull-down → 3.3 V flash), IO2/IO5/IO15 at defaults, IO12/IO15 not brought out
 - **I/O:** two 1×14 2.54 mm headers (5V, 3V3, GND, EN, 23 GPIOs incl. TX/RX)
 
-Project page: `site/index.html` (published as an artifact; the page links the images and fab PDFs in `outputs/`).
+**Project page: <https://corellialab.github.io/esp32_test/>** (built from `site/index.html` plus `outputs/` by `.github/workflows/pages.yml` on every push to main).
 
 ## Repo map
 
@@ -24,7 +24,7 @@ Project page: `site/index.html` (published as an artifact; the page links the im
 | `hardware/` | KiCad 9 project (`esp32_min.kicad_pro/.kicad_sch/.kicad_pcb`), ERC/DRC reports |
 | `outputs/images/` | Schematic, layout and 3D render PNGs |
 | `outputs/fab/` | Fab package: fabrication drawing, assembly drawing, stackup, BOM, gerber summary, schematic PDFs, gerber zip, CSVs |
-| `site/index.html` | Project page |
+| `site/index.html` | Project page source (live at <https://corellialab.github.io/esp32_test/>) |
 
 ## Rebuild
 
